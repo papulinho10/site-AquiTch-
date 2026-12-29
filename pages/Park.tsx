@@ -27,10 +27,10 @@ const Park: React.FC = () => {
               <ArrowLeft size={19} className="transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true" />
               Todos os ingressos
             </Link>
-            <Label className="mt-6">{CATEGORY_LABELS[park.category]}</Label>
+            <Label className="mt-6">{CATEGORY_LABELS[park.category]} em {park.city}</Label>
             <EmberText as="h1" text={park.name} unit="letter" reactive delay={0.15} className="mt-4 text-[clamp(2.65rem,5.5vw,5.2rem)] !leading-[1.03]" />
-            <p className="mt-6 max-w-[54ch] text-lg text-muted">{park.description}</p>
-            <ul className="mt-7 grid max-w-[520px] gap-x-6 gap-y-3 font-medium sm:grid-cols-2">
+            <p className="mt-5 max-w-[24ch] font-display text-[clamp(1.4rem,2.1vw,1.95rem)] font-medium leading-[1.3] text-copper-light">{park.hook}</p>
+            <ul className="mt-6 grid gap-2.5 font-medium">
               {park.features.map((feature) => (
                 <li key={feature} className="flex items-center gap-3.5">
                   <span className="diamond" aria-hidden="true" />
@@ -38,19 +38,19 @@ const Park: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <a href={whatsappLink(buyMessage(park))} target="_blank" rel="noopener noreferrer" className="btn btn-ember">
+            <div className="mt-8 flex flex-wrap gap-2.5 sm:gap-3">
+              <a href={whatsappLink(buyMessage(park))} target="_blank" rel="noopener noreferrer" className="btn btn-ember max-sm:grow max-sm:px-4">
                 <WhatsAppIcon />
                 Comprar Agora
               </a>
-              <AddToItinerary park={park} className="btn btn-line aria-pressed:border-ember-light aria-pressed:text-ember-light" />
+              <AddToItinerary park={park} className="btn btn-line max-sm:grow max-sm:px-4 aria-pressed:border-ember-light aria-pressed:text-ember-light" />
             </div>
           </div>
           <ParkCuia park={park} />
         </div>
       </section>
 
-      <section className="shell pb-[clamp(76px,10vw,152px)] pt-6" aria-label="Fotos">
+      <section className="shell pb-[var(--band)] pt-6" aria-label="Fotos">
         <PhotoMosaic park={park} />
       </section>
 

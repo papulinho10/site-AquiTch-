@@ -11,7 +11,7 @@ const Shape: React.FC<{ full?: boolean }> = ({ full }) => (
 );
 
 /** A cuia da logo no lugar da estrela: vazia ou cheia. */
-export const Cuia: React.FC<{ full: boolean }> = ({ full }) => (
+const Cuia: React.FC<{ full: boolean }> = ({ full }) => (
   <span className={`cuia ${full ? 'is-full' : ''}`}>
     <Shape />
     <Shape full />

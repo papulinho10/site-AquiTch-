@@ -2,6 +2,7 @@ import React from 'react';
 import { Instagram, Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { asset, COMPANY_INFO } from '../constants';
+import { hasReviews } from '../lib/reviews';
 import { whatsappLink } from '../lib/whatsapp';
 import WhatsAppIcon from './WhatsAppIcon';
 
@@ -21,7 +22,7 @@ const Footer: React.FC = () => {
             className="-ml-1 w-[270px] md:w-[320px]"
           />
           <p className="mt-8 max-w-[40ch] text-muted">
-            Sua parceira oficial <strong className="font-semibold text-ink">Parksnet</strong> na Serra Gaúcha. Proporcionamos as melhores experiências com segurança, praticidade e muita diversão!
+            Parceira oficial <strong className="font-semibold text-ink">Parksnet</strong> na Serra Gaúcha.
           </p>
         </div>
 
@@ -30,7 +31,7 @@ const Footer: React.FC = () => {
           <ul className="mt-5">
             <li><Link to="/" className={linkClass}>Início</Link></li>
             <li><Link to="/ingressos" className={linkClass}>Comprar Ingressos</Link></li>
-            <li><Link to="/" state={{ section: 'avaliacoes' }} className={linkClass}>Avaliações</Link></li>
+            {hasReviews && <li><Link to="/" state={{ section: 'avaliacoes' }} className={linkClass}>Avaliações</Link></li>}
             <li><Link to="/" state={{ section: 'roteiro' }} className={linkClass}>Monte seu roteiro</Link></li>
           </ul>
         </div>

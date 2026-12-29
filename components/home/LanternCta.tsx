@@ -54,18 +54,10 @@ const LanternCta: React.FC = () => {
       </div>
 
       <div className="shell lantern-copy">
-        <EmberText text="Pronto para viver a magia da Serra Gaúcha?" className="mx-auto max-w-[21ch] text-[clamp(2.3rem,5vw,4.4rem)]" />
-        <p className="mx-auto mt-6 max-w-[58ch] text-lg text-ink/90 md:text-xl">
-          Descubra parques incríveis, museus fascinantes e experiências gastronômicas inesquecíveis. Não deixe para depois!
-        </p>
-        <p className="mt-8 flex items-center justify-center gap-3 font-medium text-copper-light">
-          <span className="diamond" aria-hidden="true" />
-          Oferta por Tempo Limitado
-          <span className="diamond" aria-hidden="true" />
-        </p>
-        <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+        <EmberText text="As luzes já estão acesas. Só falta você." className="mx-auto max-w-[17ch] text-[clamp(2.3rem,5vw,4.4rem)]" />
+        <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <Link to="/ingressos" className="btn btn-ember">
-            Explorar Todos os Ingressos
+            Ver Ingressos
             <ArrowRight size={20} aria-hidden="true" />
           </Link>
           <a href={whatsappLink('Olá, quero aproveitar as ofertas para a Serra Gaúcha!')} target="_blank" rel="noopener noreferrer" className="btn btn-line bg-ground/60">
@@ -73,9 +65,9 @@ const LanternCta: React.FC = () => {
             Chamar no WhatsApp
           </a>
         </div>
-        <p className="mt-8 text-[15px] text-ink/85">
+        <p className="mt-7 text-[15px] text-ink/85">
           <ShieldCheck size={19} className="-mt-1 mr-2 inline text-ember-light" aria-hidden="true" />
-          Compra 100% segura e garantida pela Parksnet
+          Compra segura, garantida pela Parksnet
         </p>
       </div>
     </section>

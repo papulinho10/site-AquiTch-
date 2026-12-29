@@ -7,19 +7,14 @@ interface GalleryProps {
   photos: Photo[];
   /** Nome do parque, usado nos botões para leitores de tela. */
   name: string;
-  className?: string;
-  /** Fotos que aparecem já na primeira tela não devem esperar a rolagem. */
-  eager?: boolean;
   /** Foto que abre primeiro. */
-  start?: number;
-  /** Tela cheia: mostra a foto inteira, sem cortar, e aceita as setas do teclado. */
-  full?: boolean;
+  start: number;
 }
 
 const mod = (value: number, size: number) => ((value % size) + size) % size;
 
-/** Fotos com setas, bolinhas e deslize no celular. A nova foto abre por cima da anterior como uma cortina. */
-const Gallery: React.FC<GalleryProps> = ({ photos, name, className = '', eager = false, start = 0, full = false }) => {
+/** Fotos em tela cheia, inteiras, com setas, teclado e deslize. A nova foto abre por cima da anterior como uma cortina. */
+const Gallery: React.FC<GalleryProps> = ({ photos, name, start }) => {
   const [{ index, side }, setView] = useState({ index: start, side: 1 });
   const wanted = useRef(start);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -36,21 +31,20 @@ const Gallery: React.FC<GalleryProps> = ({ photos, name, className = '', eager =
   };
 
   useEffect(() => {
-    if (!full) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'ArrowLeft') show(wanted.current - 1, -1);
       if (event.key === 'ArrowRight') show(wanted.current + 1, 1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [full, photos]);
+  }, [photos]);
 
   const arrow =
     'absolute top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-ground/75 text-ink transition duration-300 hover:bg-ember hover:text-ground';
 
   return (
     <div
-      className={`relative touch-pan-y overflow-hidden ${full ? '' : 'bg-raised'} ${className}`}
+      className="relative h-full w-full touch-pan-y overflow-hidden"
       role="group"
       aria-label={`Fotos: ${name}`}
       onTouchStart={(event) => (touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY })}
@@ -67,12 +61,11 @@ const Gallery: React.FC<GalleryProps> = ({ photos, name, className = '', eager =
           key={index}
           src={photos[index].src}
           alt={photos[index].alt}
-          loading={eager || full || index > 0 ? 'eager' : 'lazy'}
           draggable={false}
-          className={`absolute inset-0 h-full w-full ${full ? 'object-contain' : 'object-cover'}`}
-          initial={{ clipPath: side > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)', scale: full ? 1 : 1.16 }}
-          animate={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }}
-          exit={full ? { opacity: 0 } : { scale: 1.05 }}
+          className="absolute inset-0 h-full w-full object-contain"
+          initial={{ clipPath: side > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' }}
+          animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+          exit={{ opacity: 0 }}
           transition={{ duration: 0.75, ease: [0.65, 0, 0.2, 1] }}
         />
       </AnimatePresence>

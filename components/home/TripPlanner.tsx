@@ -40,16 +40,12 @@ const TripPlanner: React.FC = () => {
 
   return (
     <section id="roteiro" className="band shell">
-      <div className="grid items-end gap-x-12 gap-y-5 lg:grid-cols-[1.9fr_1fr]">
-        <EmberText text="Suas férias merecem ser perfeitas!" className="title" />
-        <p className="max-w-[52ch] text-lg text-muted">
-          Não deixe para a última hora. Fale com nossa equipe especializada e monte o roteiro dos seus sonhos.
-        </p>
-      </div>
+      <EmberText text="Monte seu roteiro em 1 minuto" className="title" />
+      <p className="mt-4 text-lg text-muted">Toque no que você quer viver. A gente organiza o resto.</p>
 
-      <div className="mt-12 grid overflow-hidden rounded-[28px] border border-line bg-panel lg:grid-cols-[1.45fr_1fr]">
+      <div className="mt-9 grid overflow-hidden rounded-[28px] border border-line bg-panel lg:grid-cols-[1.45fr_1fr]">
         <div className="p-6 sm:p-9 lg:p-11">
-          <h3 className="text-[clamp(1.5rem,2.2vw,1.95rem)]">O que você quer conhecer?</h3>
+          <h3 className="text-[clamp(1.5rem,2.2vw,1.95rem)]">Seus passeios</h3>
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {PARKS_DATA.map((park) => {
               const on = selected.includes(park.id);
@@ -77,7 +73,7 @@ const TripPlanner: React.FC = () => {
             <Stepper label="Adultos" value={adults} onChange={setAdults} />
             <Stepper label="Crianças" value={kids} onChange={setKids} />
             <div className="min-w-[200px] flex-1">
-              <label htmlFor="roteiro-data" className="field-label">Data da viagem, se já souber</label>
+              <label htmlFor="roteiro-data" className="field-label">Data, se já souber</label>
               <input id="roteiro-data" type="date" min={today()} value={date} onChange={(event) => setDate(event.target.value)} className="field h-[48px]" />
             </div>
           </div>
@@ -90,7 +86,7 @@ const TripPlanner: React.FC = () => {
           </div>
           <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn-ember mt-9 w-full">
             <WhatsAppIcon />
-            Falar com Especialista Agora
+            Enviar no WhatsApp
           </a>
         </div>
       </div>

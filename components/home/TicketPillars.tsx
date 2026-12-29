@@ -5,37 +5,23 @@ import { asset } from '../../constants';
 const PILLARS = [
   {
     icon: ShieldCheck,
-    title: 'Parceria Oficial Parksnet',
-    text: 'Sua segurança em primeiro lugar com ingressos oficiais e garantia de procedência.',
+    title: <img src={asset('logo/parksnet.webp')} alt="Parksnet" width={356} height={68} className="my-[3px] h-[22px] w-auto" />,
+    text: 'Parceira oficial',
   },
-  {
-    icon: Zap,
-    title: 'Entrega Imediata',
-    text: 'Sem filas! Receba seus vouchers no celular instantaneamente após a compra.',
-  },
-  {
-    icon: Heart,
-    title: 'Atendimento com Amor',
-    text: 'Somos apaixonados pela Serra Gaúcha e queremos que você também seja.',
-  },
+  { icon: Zap, title: 'Voucher na hora', text: 'Direto no celular' },
+  { icon: Heart, title: 'Gente daqui', text: 'Atendimento com amor' },
 ];
 
 /** Um ingresso de papel com três canhotos. Ao passar o mouse, o canhoto se destaca. */
 const TicketPillars: React.FC = () => (
-  <section className="band shell" aria-label="Por que comprar aqui">
+  <section className="shell py-[clamp(48px,5.6vw,84px)]" aria-label="Por que comprar aqui">
     <ul className="ticket">
-      {PILLARS.map(({ icon: Icon, title, text }, i) => (
-        <li key={title} className="stub sm:max-lg:flex sm:max-lg:items-center sm:max-lg:gap-6">
-          <div className="flex h-14 shrink-0 items-center sm:max-lg:w-[210px]">
-            {i === 0 ? (
-              <img src={asset('logo/parksnet.webp')} alt="Parksnet" width={356} height={68} className="h-9 w-auto" />
-            ) : (
-              <Icon size={44} strokeWidth={1.6} className="text-ember-dark" aria-hidden="true" />
-            )}
-          </div>
-          <div className="max-sm:mt-8 lg:mt-8">
-            <h2 className="text-[clamp(1.6rem,2.3vw,2.05rem)]">{title}</h2>
-            <p className="mt-3 text-[17px] text-[#574e45] sm:max-w-[42ch] lg:max-w-[34ch]">{text}</p>
+      {PILLARS.map(({ icon: Icon, title, text }) => (
+        <li key={text} className="stub">
+          <Icon size={32} strokeWidth={1.7} className="shrink-0 text-ember-dark md:max-lg:hidden" aria-hidden="true" />
+          <div>
+            <h2 className="text-[clamp(1.35rem,1.7vw,1.55rem)]">{title}</h2>
+            <p className="mt-1 text-[15px] leading-snug text-[#574e45] xl:text-[16px]">{text}</p>
           </div>
         </li>
       ))}

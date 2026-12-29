@@ -26,7 +26,9 @@ O site está em [site-aqui-tch.vercel.app](https://site-aqui-tch.vercel.app). A 
 | O que | Onde |
 | --- | --- |
 | Telefone, e-mail e Instagram | `constants.ts`, em `COMPANY_INFO` |
-| Parques: nome, texto, fotos e destaques | `constants.ts`, em `PARKS_DATA` |
+| Parques: nome, cidade, frase, tópicos e fotos | `constants.ts`, em `PARKS_DATA` |
+| Título da abertura | `constants.ts`, em `HERO_CONTENT` |
+| Outros títulos e frases da página inicial | `components/home`, um arquivo para cada parte |
 | Nomes na faixa laranja | `constants.ts`, em `PARTNER_PARKS` |
 | Avaliações de clientes | `constants.ts`, em `REVIEWS_DATA` |
 | Cores e letras | `tailwind.config.js` |
@@ -35,7 +37,9 @@ O site está em [site-aqui-tch.vercel.app](https://site-aqui-tch.vercel.app). A 
 
 ### Avaliações
 
-Só entram avaliações reais, com o texto que a pessoa escreveu. Enquanto `REVIEWS_DATA` está vazio, o computador de quem edita mostra cartões marcados como "Exemplo". O site publicado não mostra esses cartões, só o formulário para o cliente avaliar.
+Só entram avaliações reais, com o texto que a pessoa escreveu. Comentários de até umas 30 palavras ficam melhores no cartão. A fila anda sozinha a partir de três avaliações; com uma ou duas, no computador, os cartões ficam parados para não repetir o mesmo comentário lado a lado.
+
+Enquanto `REVIEWS_DATA` está vazio, o computador de quem edita mostra cartões marcados como "Exemplo". No site publicado, a parte de avaliações e os links do menu para ela só aparecem quando entra a primeira avaliação real.
 
 ```ts
 { name: 'Nome da pessoa', city: 'Cidade, UF', rating: 5, text: 'Comentário', park: 'Mini Mundo', source: 'Google' }

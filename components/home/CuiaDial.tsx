@@ -64,7 +64,7 @@ const Bead: React.FC<BeadProps> = ({ park, order, rotation, active, running, sto
  * Abertura do site: uma cuia vista de cima, com o anel da logo em volta e a Serra dentro.
  * Gira arrastando, pelas setas, tocando nas fotos ou sozinha.
  */
-const CuiaDial: React.FC = () => {
+const CuiaDial: React.FC<{ onTurn: (park: number) => void }> = ({ onTurn }) => {
   const root = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const onScreen = useInView(root, { amount: 0.4 });
@@ -82,6 +82,8 @@ const CuiaDial: React.FC = () => {
   const lookX = useSpring(0, { stiffness: 60, damping: 18 });
   const lookY = useSpring(0, { stiffness: 60, damping: 18 });
   const shine = useSpring(0, { stiffness: 40, damping: 16 });
+
+  useEffect(() => onTurn(active), [active, onTurn]);
 
   // A foto nova só entra depois de carregada, então nunca aparece um círculo vazio.
   useEffect(() => {

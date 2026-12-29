@@ -63,61 +63,67 @@ export const PARKS_DATA: Ticket[] = [
     id: '1',
     slug: 'skyglass-canela',
     name: 'Skyglass Canela',
-    description: 'A primeira plataforma de aço e vidro da América Latina. Caminhe sobre o vale a 360 metros de altura ou ande no brinquedo Abusado para uma dose extra de adrenalina.',
+    city: 'Canela',
+    hook: 'Pise no vidro a 360 metros de altura.',
+    features: ['Pioneiro na América Latina', 'Brinquedo Abusado', 'Museu do Ferro', 'Vista do vale'],
     images: SKYGLASS,
     cover: { photo: SKYGLASS[1], focus: '42% 45%' },
     category: 'adventure',
-    features: ['Plataforma de Vidro', 'Abusado', 'Vista do Vale', 'Museu do Ferro']
   },
   {
     id: '2',
     slug: 'mini-mundo',
     name: 'Mini Mundo',
-    description: 'Um mundo de sonhos em miniatura. Réplicas fiéis de castelos, estações ferroviárias e marcos arquitetônicos mundiais, 24 vezes menores que o original, habitados por milhares de mini-habitantes.',
+    city: 'Gramado',
+    hook: 'Vire gigante num mundo 24 vezes menor.',
+    features: ['Castelos e estações de trem', 'Milhares de mini-habitantes', 'Passeio ao ar livre', 'Cenários para fotos'],
     images: MINI_MUNDO,
     cover: { photo: MINI_MUNDO[1], focus: '54% 40%' },
     category: 'family',
-    features: ['Réplicas Perfeitas', 'Ao Ar Livre', 'Cenários Fotográficos', 'Personagens Próprios']
   },
   {
     id: '3',
     slug: 'museu-de-cera',
     name: 'Museu de Cera',
-    description: 'Fique cara a cara com seus ídolos! O Dreamland Museu de Cera traz réplicas perfeitas de celebridades, heróis e ícones mundiais em cenários imersivos para fotos incríveis.',
+    city: 'Gramado',
+    hook: 'Faça a foto que faltava com o seu ídolo.',
+    features: ['Celebridades e heróis', 'Cenários temáticos', 'Dreamland Gramado', 'Fotos divertidas'],
     images: MUSEU_DE_CERA,
     cover: { photo: MUSEU_DE_CERA[0], focus: '46% 40%' },
     category: 'family',
-    features: ['Celebridades', 'Cenários Temáticos', 'Fotos Divertidas', 'Dreamland']
   },
   {
     id: '4',
     slug: 'maria-fumaca',
     name: 'Maria Fumaça',
-    description: 'Uma viagem no tempo pela cultura italiana. O passeio de trem a vapor percorre Bento Gonçalves, Garibaldi e Carlos Barbosa com música, teatro e degustação de vinhos e sucos.',
+    city: 'Bento Gonçalves',
+    hook: 'Embarque num trem com vinho e música.',
+    features: ['Trem a vapor', 'Show típico italiano', 'Degustação de vinhos e sucos', 'Bento, Garibaldi e Carlos Barbosa'],
     images: MARIA_FUMACA,
     cover: { photo: MARIA_FUMACA[0], focus: '80% 50%' },
     category: 'tour',
-    features: ['Trem a Vapor', 'Degustação', 'Show Típico', 'Cultura Italiana']
   },
   {
     id: '5',
     slug: 'bondinhos-aereos',
     name: 'Bondinhos Aéreos',
-    description: 'A melhor vista da Cascata do Caracol. Desfrute da natureza exuberante da serra em um passeio tranquilo e seguro com mirantes privilegiados.',
+    city: 'Canela',
+    hook: 'Veja a Cascata do Caracol de frente.',
+    features: ['Mirantes privilegiados', 'Passeio tranquilo e seguro', 'Natureza da serra', 'Eagle'],
     images: BONDINHOS,
     cover: { photo: BONDINHOS[2], focus: '46% 40%' },
     category: 'nature',
-    features: ['Cascata do Caracol', 'Natureza', 'Mirantes', 'Eagle']
   },
   {
     id: '6',
     slug: 'vila-da-monica',
     name: 'Vila da Mônica Gramado',
-    description: 'Um parque onde a Turma da Mônica ganha vida! Atrações divertidas para toda a família, encontros com personagens e cenários do Bairro do Limoeiro em um ambiente coberto e climatizado.',
+    city: 'Gramado',
+    hook: 'Entre no Bairro do Limoeiro de verdade.',
+    features: ['Encontro com os personagens', 'Coberto e climatizado', 'Shows e atrações infantis', 'Para toda a família'],
     images: VILA_DA_MONICA,
     cover: { photo: VILA_DA_MONICA[2], focus: '50% 50%' },
     category: 'family',
-    features: ['Turma da Mônica', 'Parque Coberto', 'Atrações Infantis', 'Shows']
   }
 ];
 
@@ -145,8 +151,7 @@ export const PARTNER_PARKS = [
 ];
 
 export const HERO_CONTENT = {
-  title: "A Magia da Serra Gaúcha Começa Aqui",
-  subtitle: "Sua parceira oficial Parksnet para os melhores ingressos e experiências na Serra Gaúcha.",
+  title: "Acha que conhece Gramado?",
   cta: "Ver Ingressos"
 };
 

@@ -15,12 +15,15 @@ export interface Ticket {
   id: string;
   slug: string;
   name: string;
-  description: string;
+  city: string;
+  /** Convite de uma linha: aparece na abertura do site, no ingresso e na página do parque. */
+  hook: string;
+  /** Tópicos curtos. O ingresso mostra os três primeiros e a página do parque, todos. */
+  features: string[];
   images: Photo[];
   /** Foto usada na roda da abertura e no topo da página do parque. */
   cover: { photo: Photo; focus: string };
   category: Category;
-  features: string[];
 }
 
 export interface Review {

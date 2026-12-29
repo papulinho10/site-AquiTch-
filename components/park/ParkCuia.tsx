@@ -4,9 +4,9 @@ import { Ticket } from '../../types';
 import { CuiaBody, CuiaStraw } from '../CuiaArt';
 
 const RADIUS = 428;
-const LENGTH = 2 * Math.PI * RADIUS;
+const QUARTER = (2 * Math.PI * RADIUS) / 4;
 
-/** A cuia com a foto do parque dentro e as atrações girando em volta. O texto acelera com a rolagem. */
+/** A cuia com a foto do parque dentro e os quatro tópicos girando em volta. O texto acelera com a rolagem. */
 const ParkCuia: React.FC<{ park: Ticket }> = ({ park }) => {
   const root = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -22,7 +22,8 @@ const ParkCuia: React.FC<{ park: Ticket }> = ({ park }) => {
     turn.set((turn.get() + (delta / 1000) * (6 + Math.min(Math.abs(speed.get()) / 14, 70))) % 360);
   });
 
-  const line = `${park.features.join('  ◆  ')}  ◆  `.repeat(2);
+  const longest = Math.max(...park.features.map((feature) => feature.length));
+  const fontSize = Math.min((QUARTER * 0.84) / (longest * 0.56), 36);
   const { photo, focus } = park.cover;
 
   return (
@@ -46,9 +47,14 @@ const ParkCuia: React.FC<{ park: Ticket }> = ({ park }) => {
         <defs>
           <path id="orbit-path" d={`M 500 ${500 - RADIUS} a ${RADIUS} ${RADIUS} 0 1 1 -0.1 0`} />
         </defs>
-        <text fontSize={Math.min(LENGTH / (line.length * 0.56), 38)} xmlSpace="preserve">
-          <textPath href="#orbit-path" textLength={LENGTH - 8} lengthAdjust="spacing">{line}</textPath>
-        </text>
+        {park.features.map((feature, i) => (
+          <text key={feature} fontSize={fontSize} textAnchor="middle">
+            <textPath href="#orbit-path" startOffset={(i + 0.5) * QUARTER}>{feature}</textPath>
+          </text>
+        ))}
+        {park.features.map((feature, i) => (
+          <rect key={feature} x="-7" y="-7" width="14" height="14" className="fill-ember" transform={`rotate(${i * 90} 500 500) translate(500 ${488 - RADIUS}) rotate(45)`} />
+        ))}
       </motion.svg>
       <div className="dial-rim" aria-hidden="true" />
       <div className="dial-window">

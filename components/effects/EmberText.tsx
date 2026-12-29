@@ -85,10 +85,11 @@ const EmberText: React.FC<EmberTextProps> = ({
   return (
     <Tag
       ref={ref}
-      {...(Tag === 'span' ? { 'aria-hidden': true } : { 'aria-label': text })}
+      {...(Tag === 'span' ? { 'aria-hidden': true } : Tag === 'p' ? {} : { 'aria-label': text })}
       className={`ember ${visible ? 'is-on' : ''} ${className}`}
       style={{ '--delay': `${delay}s`, '--gap': unit === 'letter' ? '24ms' : '70ms' } as React.CSSProperties}
     >
+      {Tag === 'p' && <span className="sr-only">{text}</span>}
       {words.map((word, w) => (
         <React.Fragment key={w}>
           <span className="ember-word" aria-hidden="true">

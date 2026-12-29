@@ -48,7 +48,7 @@ const PhotoMosaic: React.FC<{ park: Ticket }> = ({ park }) => {
       <dialog ref={dialog} className="lightbox" aria-label={`Fotos: ${park.name}`} onClose={() => setOpen(null)}>
         {open !== null && (
           <>
-            <Gallery key={open} full start={open} photos={photos} name={park.name} className="h-full w-full" />
+            <Gallery key={open} start={open} photos={photos} name={park.name} />
             <button
               type="button"
               onClick={() => dialog.current?.close()}

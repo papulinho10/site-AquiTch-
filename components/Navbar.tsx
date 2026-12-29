@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Instagram, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { COMPANY_INFO } from '../constants';
+import { hasReviews } from '../lib/reviews';
 import { whatsappLink } from '../lib/whatsapp';
 import Logo from './Logo';
 import WhatsAppIcon from './WhatsAppIcon';
@@ -10,7 +11,7 @@ import WhatsAppIcon from './WhatsAppIcon';
 const NAV_LINKS: { label: string; path: string; section?: string }[] = [
   { label: 'Início', path: '/' },
   { label: 'Ingressos', path: '/ingressos' },
-  { label: 'Avaliações', path: '/', section: 'avaliacoes' },
+  ...(hasReviews ? [{ label: 'Avaliações', path: '/', section: 'avaliacoes' }] : []),
   { label: 'Monte seu roteiro', path: '/', section: 'roteiro' },
 ];
 
@@ -63,7 +64,7 @@ const Navbar: React.FC = () => {
           <Logo className="h-[50px] md:h-[60px]" />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-9">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.label}

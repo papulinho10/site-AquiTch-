@@ -1,20 +1,47 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# AquiTchê Turismo e Viagens
 
-# Run and deploy your AI Studio app
+Site da AquiTchê Turismo: ingressos para os parques da Serra Gaúcha, com atendimento pelo WhatsApp.
 
-This contains everything you need to run your app locally.
+## Abrir no computador
 
-View your app in AI Studio: https://ai.studio/apps/07eb5bcc-1c9c-4274-ac94-451b841ce010
+Precisa ter o [Node.js](https://nodejs.org) instalado.
 
-## Run Locally
+```bash
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+O site abre em `http://localhost:3000`. Para gerar a versão de publicação, na pasta `dist`:
 
+```bash
+npm run build
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Onde mudar cada coisa
+
+| O que | Onde |
+| --- | --- |
+| Telefone, e-mail e Instagram | `constants.ts`, em `COMPANY_INFO` |
+| Parques: nome, texto, fotos e destaques | `constants.ts`, em `PARKS_DATA` |
+| Nomes na faixa laranja | `constants.ts`, em `PARTNER_PARKS` |
+| Avaliações de clientes | `constants.ts`, em `REVIEWS_DATA` |
+| Cores e letras | `tailwind.config.js` |
+| Logo (PNG com fundo transparente e versões menores) | `public/logo` |
+| Fotos | `public/fotos`, com miniaturas quadradas de 240 px em `public/fotos/mini` |
+
+### Avaliações
+
+Só entram avaliações reais, com o texto que a pessoa escreveu. Enquanto `REVIEWS_DATA` está vazio, o computador de quem edita mostra cartões marcados como "Exemplo". O site publicado não mostra esses cartões, só o formulário para o cliente avaliar.
+
+```ts
+{ name: 'Nome da pessoa', city: 'Cidade, UF', rating: 5, text: 'Comentário', park: 'Mini Mundo', source: 'Google' }
+```
+
+Se `park` for igual ao nome de um parque do site, o cartão usa a foto dele.
+
+### Quando o domínio novo estiver no ar
+
+1. Trocar o e-mail em `COMPANY_INFO`.
+2. Em `index.html`, colocar o endereço completo da imagem em `og:image`. É ela que aparece quando alguém manda o link no WhatsApp.
+
+Projeto criado no [AI Studio](https://ai.studio/apps/07eb5bcc-1c9c-4274-ac94-451b841ce010).

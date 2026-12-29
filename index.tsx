@@ -1,5 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import '@fontsource/noto-serif-display/latin-500.css';
+import '@fontsource-variable/montserrat';
+import './index.css';
 import App from './App';
 
 const rootElement = document.getElementById('root');

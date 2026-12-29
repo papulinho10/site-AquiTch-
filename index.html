@@ -2,78 +2,34 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AquiTchê Turismo - Serra Gaúcha</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Montserrat', 'sans-serif'],
-            },
-            colors: {
-              brand: {
-                red: '#FF2A4D',      /* Super vibrant red/pinkish for urgency/dopamine */
-                wine: '#800020',     /* Deep Burgundy/Wine for Serra Gaúcha theme */
-                dark: '#1A1A24',     /* Rich dark */
-                gold: '#FFB800',     /* Pure glowing gold */
-                green: '#00D084',    /* Minty vibrant success green */
-                blue: '#00E5FF',     /* Electric blue */
-                cream: '#FFF8F0'     /* Warm cozy cream */
-              }
-            },
-            animation: {
-              marquee: 'marquee 20s linear infinite',
-              'bounce-slow': 'bounce 3s infinite',
-              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-              'float': 'float 6s ease-in-out infinite',
-            },
-            keyframes: {
-              marquee: {
-                '0%': { transform: 'translateX(0%)' },
-                '100%': { transform: 'translateX(-50%)' },
-              },
-              float: {
-                '0%, 100%': { transform: 'translateY(0)' },
-                '50%': { transform: 'translateY(-10px)' },
-              }
-            }
-          }
-        }
-      }
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AquiTchê Turismo e Viagens | Serra Gaúcha</title>
+    <meta name="description" content="Site oficial da AquiTchê Turismo, sua agência parceira Parksnet na Serra Gaúcha. Venda de ingressos e roteiros personalizados." />
+    <meta name="theme-color" content="#100f0e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="AquiTchê Turismo e Viagens" />
+    <meta property="og:title" content="A Magia da Serra Gaúcha Começa Aqui" />
+    <meta property="og:description" content="Ingressos para os parques da Serra Gaúcha e roteiros personalizados, com atendimento pelo WhatsApp." />
+    <!-- Quando o domínio novo estiver no ar, trocar pelo endereço completo: https://DOMINIO/og.jpg -->
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/logo/icone-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/logo/icone-512.png" />
+    <link rel="apple-touch-icon" href="/logo/icone-180.png" />
     <style>
-      /* Smooth scrolling for anchor links */
-      html {
-        scroll-behavior: smooth;
-      }
-      .no-scrollbar::-webkit-scrollbar {
-        display: none;
-      }
-      .no-scrollbar {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-      }
+      html { background: #100f0e; }
+      /* Logo na tela enquanto o site carrega */
+      #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #100f0e; transition: opacity .7s ease, visibility .7s; }
+      #splash img { width: 132px; height: auto; transition: transform .9s cubic-bezier(.6, 0, .3, 1); }
+      .ready #splash { opacity: 0; visibility: hidden; }
+      .ready #splash img { transform: scale(1.7); }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "framer-motion": "https://esm.sh/framer-motion@11.11.11"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
+  </head>
   <body>
+    <div id="splash" aria-hidden="true"><img src="/logo/simbolo.webp" alt="" width="383" height="386" /></div>
     <div id="root"></div>
-    <script type="module" src="./index.tsx"></script>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

@@ -1,66 +1,73 @@
 import React from 'react';
-import { Mail, Phone, MapPin } from 'lucide-react';
-import { COMPANY_INFO } from '../constants';
+import { Instagram, Mail, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { asset, COMPANY_INFO } from '../constants';
+import { whatsappLink } from '../lib/whatsapp';
+import WhatsAppIcon from './WhatsAppIcon';
 
 const Footer: React.FC = () => {
+  const linkClass = 'inline-flex items-center gap-3 py-2 text-muted transition-colors hover:text-ember-light';
+
   return (
-    <footer className="bg-brand-dark text-gray-300 pt-16 pb-8 border-t-4 border-brand-red relative overflow-hidden">
-      <div className="absolute inset-0 bg-[url('https://picsum.photos/1920/1080?random=50')] opacity-5 bg-cover bg-center mix-blend-overlay"></div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* Brand */}
-          <div className="space-y-6">
-            <h3 className="text-3xl font-extrabold text-white tracking-tight">
-              AquiTchê <span className="text-brand-red">Turismo</span>
-            </h3>
-            <p className="text-base leading-relaxed text-gray-400">
-              Sua parceira oficial <strong className="text-brand-gold">Parksnet</strong> na Serra Gaúcha. Proporcionamos as melhores experiências com segurança, praticidade e muita diversão!
-            </p>
-            <div className="flex space-x-4">
-              <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 text-brand-gold hover:bg-brand-gold hover:text-brand-dark transition-colors cursor-pointer">
-                ✨
-              </span>
-              <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 text-brand-red hover:bg-brand-red hover:text-white transition-colors cursor-pointer">
-                🍷
-              </span>
-              <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 text-brand-green hover:bg-brand-green hover:text-white transition-colors cursor-pointer">
-                🌲
-              </span>
-            </div>
-          </div>
-
-          {/* Links */}
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-4">Links Rápidos</h4>
-            <ul className="space-y-2">
-              <li><a href="/#/" className="hover:text-brand-red transition-colors">Início</a></li>
-              <li><a href="/#/ingressos" className="hover:text-brand-red transition-colors">Comprar Ingressos</a></li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-4">Contato</h4>
-            <ul className="space-y-4">
-              <li className="flex items-center">
-                <Phone size={18} className="mr-3 text-brand-red" />
-                <span>{COMPANY_INFO.whatsappDisplay}</span>
-              </li>
-              <li className="flex items-center">
-                <Mail size={18} className="mr-3 text-brand-red" />
-                <span>{COMPANY_INFO.email}</span>
-              </li>
-              <li className="flex items-center">
-                <MapPin size={18} className="mr-3 text-brand-red" />
-                <span>Gramado, RS - Brasil</span>
-              </li>
-            </ul>
-          </div>
+    <footer className="relative border-t border-line bg-[#0b0a09]">
+      <div className="shell grid gap-x-12 gap-y-14 pb-10 pt-16 md:grid-cols-[1.5fr_1fr_1.2fr] md:pt-24">
+        <div>
+          <img
+            src={asset('logo/aquitche-logo.webp')}
+            alt="AquiTchê Turismo e Viagens"
+            width={980}
+            height={722}
+            loading="lazy"
+            className="-ml-1 w-[270px] md:w-[320px]"
+          />
+          <p className="mt-8 max-w-[40ch] text-muted">
+            Sua parceira oficial <strong className="font-semibold text-ink">Parksnet</strong> na Serra Gaúcha. Proporcionamos as melhores experiências com segurança, praticidade e muita diversão!
+          </p>
         </div>
 
-        <div className="border-t border-gray-800 pt-8 text-center text-sm">
-          <p>&copy; {new Date().getFullYear()} AquiTchê Turismo. Todos os direitos reservados.</p>
+        <div>
+          <h2 className="text-2xl">Links Rápidos</h2>
+          <ul className="mt-5">
+            <li><Link to="/" className={linkClass}>Início</Link></li>
+            <li><Link to="/ingressos" className={linkClass}>Comprar Ingressos</Link></li>
+            <li><Link to="/" state={{ section: 'avaliacoes' }} className={linkClass}>Avaliações</Link></li>
+            <li><Link to="/" state={{ section: 'roteiro' }} className={linkClass}>Monte seu roteiro</Link></li>
+          </ul>
         </div>
+
+        <div>
+          <h2 className="text-2xl">Contato</h2>
+          <ul className="mt-5">
+            <li>
+              <a href={whatsappLink('Olá, vim pelo site da AquiTchê e gostaria de saber mais sobre os ingressos!')} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <WhatsAppIcon className="text-ember" />
+                {COMPANY_INFO.whatsappDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${COMPANY_INFO.email}`} className={linkClass}>
+                <Mail size={20} className="shrink-0 text-ember" aria-hidden="true" />
+                {COMPANY_INFO.email}
+              </a>
+            </li>
+            <li>
+              <a href={COMPANY_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <Instagram size={20} className="shrink-0 text-ember" aria-hidden="true" />
+                @aquitcheturismo
+              </a>
+            </li>
+            <li className="inline-flex items-center gap-3 py-2 text-muted">
+              <MapPin size={20} className="shrink-0 text-ember" aria-hidden="true" />
+              Gramado, RS - Brasil
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-line">
+        <p className="shell py-7 pr-24 text-[15px] text-muted">
+          &copy; {new Date().getFullYear()} AquiTchê Turismo. Todos os direitos reservados.
+        </p>
       </div>
     </footer>
   );

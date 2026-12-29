@@ -1,18 +1,27 @@
 import React from 'react';
-import { MessageCircle } from 'lucide-react';
-import { COMPANY_INFO } from '../constants';
+import { useLocation } from 'react-router-dom';
+import { useItinerary } from '../context/Itinerary';
+import { whatsappLink } from '../lib/whatsapp';
+import WhatsAppIcon from './WhatsAppIcon';
 
 const FloatingWhatsApp: React.FC = () => {
+  const { pathname } = useLocation();
+  const { selected } = useItinerary();
+  // Com a barra do roteiro na tela, o botão do WhatsApp já está nela.
+  if (pathname.startsWith('/ingressos') && selected.length > 0) return null;
+
   return (
-    <a
-      href={`https://wa.me/${COMPANY_INFO.whatsapp}?text=Olá, vim pelo site da AquiTchê e gostaria de saber mais sobre os ingressos!`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-16 h-16 bg-green-500 rounded-full shadow-lg hover:bg-green-600 hover:scale-110 transition-all duration-300 animate-bounce-slow"
-      aria-label="Fale conosco no WhatsApp"
-    >
-      <MessageCircle size={32} color="white" fill="white" />
-    </a>
+    <aside aria-label="Atendimento">
+      <a
+        href={whatsappLink('Olá, vim pelo site da AquiTchê e gostaria de saber mais sobre os ingressos!')}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="float-whats fixed bottom-5 right-5 z-40 grid h-[60px] w-[60px] place-items-center rounded-full bg-whats text-[#06250f] shadow-[0_14px_30px_-8px_rgba(0,0,0,.8)] transition-transform duration-300 ease-glide hover:scale-110 md:bottom-7 md:right-7"
+        aria-label="Fale conosco no WhatsApp"
+      >
+        <WhatsAppIcon size={32} />
+      </a>
+    </aside>
   );
 };
 

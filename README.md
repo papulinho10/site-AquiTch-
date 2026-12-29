@@ -17,6 +17,10 @@ O site abre em `http://localhost:3000`. Para gerar a versão de publicação, na
 npm run build
 ```
 
+## Publicar
+
+O site está em [site-aqui-tch.vercel.app](https://site-aqui-tch.vercel.app). A Vercel publica sozinha tudo o que entra na versão principal (`main`) e monta uma cópia de teste, em outro endereço, para as outras versões.
+
 ## Onde mudar cada coisa
 
 | O que | Onde |
@@ -42,6 +46,6 @@ Se `park` for igual ao nome de um parque do site, o cartão usa a foto dele.
 ### Quando o domínio novo estiver no ar
 
 1. Trocar o e-mail em `COMPANY_INFO`.
-2. Em `index.html`, colocar o endereço completo da imagem em `og:image`. É ela que aparece quando alguém manda o link no WhatsApp.
+2. Em `index.html`, trocar `site-aqui-tch.vercel.app` pelo domínio novo em `og:url` e `og:image`. É essa imagem que aparece quando alguém manda o link no WhatsApp.
 
 Projeto criado no [AI Studio](https://ai.studio/apps/07eb5bcc-1c9c-4274-ac94-451b841ce010).

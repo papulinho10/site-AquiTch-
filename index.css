@@ -134,8 +134,8 @@
 .dial {
   position: relative;
   aspect-ratio: 1;
-  width: 112vw;
-  margin-inline: calc((100% - 112vw) / 2);
+  width: 105vw;
+  margin-inline: calc((100% - 105vw) / 2);
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
